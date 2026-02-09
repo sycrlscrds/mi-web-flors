@@ -1,0 +1,241 @@
+<!-- Slider -->
+<!-- Slider -->
+<div class="slider">
+    <div class="titulos-centrados">
+        <h1>Productos</h1>
+    </div>
+
+    <div class="testimonials">
+        <div class="item tarjeta1">
+            <img src="img/images/slide1.png">
+            <h1>Melissa</h1>
+        </div>
+        <div class="item tarjeta2">
+            <img src="img/images/slide2.png">
+            <h1>Max</h1>
+        </div>
+        <div class="item tarjeta3">
+            <img src="img/images/slide3.png">
+            <h1>Thor</h1>
+        </div>
+        <div class="item tarjeta4">
+            <img src="img/images/slide4.png">
+            <h1>Jake</h1>
+        </div>
+        <div class="item tarjeta5">
+            <img src="img/images/slide5.png">
+            <h1>Tommy</h1>
+        </div>
+    </div>
+
+    <div class="dots">
+        <span id="prev">&#10094;</span>
+        <span id="next">&#10095;</span>
+    </div>
+
+
+
+
+    <script>
+
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+const testimonials = document.querySelector('.testimonials');
+let scrollPosition = 0;
+
+next.addEventListener('click', () => {
+    const maxScroll = testimonials.scrollWidth - testimonials.clientWidth;
+    scrollPosition += testimonials.clientWidth * 0.33; // Scroll by 33% of the container width
+    if (scrollPosition > maxScroll) {
+        scrollPosition = 0; // Reset if we reach the end
+    }
+    testimonials.scrollTo({
+        left: scrollPosition,
+        behavior: 'smooth'
+    });
+});
+
+prev.addEventListener('click', () => {
+    scrollPosition -= testimonials.clientWidth * 0.33; // Scroll by 33% of the container width
+    if (scrollPosition < 0) {
+        scrollPosition = testimonials.scrollWidth - testimonials.clientWidth; // Go to end if we reach the start
+    }
+    testimonials.scrollTo({
+        left: scrollPosition,
+        behavior: 'smooth'
+    });
+});
+
+
+    </script>
+
+
+</div>
+
+<style>
+
+/*============= SLIDER ANIMALES EN ADOPCIÃ“N ================*/
+
+.slider {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+.titulos-centrados {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.titulos-centrados h1 {
+    font-size: 2em;
+    color: #333;
+}
+
+.testimonials {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.item {
+    flex: 0 0 30%; /* Each item takes up 30% of the container's width */
+    box-sizing: border-box;
+    margin: 0 1.5%; /* Margin between items */
+    text-align: center;
+    transition: transform 0.4s;
+    cursor: pointer;
+}
+
+.item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.item h1 {
+    font-size: 24px;
+    color: black;
+    margin-top: 15px;
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.dots span {
+    font-size: 24px;
+    cursor: pointer;
+    margin: 0 10px;
+    user-select: none;
+}
+
+
+#t-1:checked~.dots label[for="t-1"],
+#t-2:checked~.dots label[for="t-2"],
+#t-3:checked~.dots label[for="t-3"],
+#t-4:checked~.dots label[for="t-4"],
+#t-5:checked~.dots label[for="t-5"] {
+transform: scale(2);
+background-color: rgba(203, 209, 192, 1);
+
+}
+
+#t-1:checked~.dots label[for="t-2"],
+#t-2:checked~.dots label[for="t-1"],
+#t-2:checked~.dots label[for="t-3"],
+#t-3:checked~.dots label[for="t-2"],
+#t-3:checked~.dots label[for="t-4"],
+#t-4:checked~.dots label[for="t-3"],
+#t-4:checked~.dots label[for="t-5"],
+#t-5:checked~.dots label[for="t-4"] {
+transform: scale(1.5);
+}
+
+#t-1:checked~.testimonials label[for="t-3"],
+#t-2:checked~.testimonials label[for="t-4"],
+#t-3:checked~.testimonials label[for="t-5"],
+#t-4:checked~.testimonials label[for="t-1"],
+#t-5:checked~.testimonials label[for="t-2"] {
+transform: translate3d(600px, 0, -180px) ;
+z-index: 2;
+}
+
+#t-1:checked~.testimonials label[for="t-2"],
+#t-2:checked~.testimonials label[for="t-3"],
+#t-3:checked~.testimonials label[for="t-4"],
+#t-4:checked~.testimonials label[for="t-5"],
+#t-5:checked~.testimonials label[for="t-1"] {
+transform: translate3d(300px, 0, -90px);
+z-index: 3;
+}
+
+#t-2:checked~.testimonials label[for="t-1"],
+#t-3:checked~.testimonials label[for="t-2"],
+#t-4:checked~.testimonials label[for="t-3"],
+#t-5:checked~.testimonials label[for="t-4"],
+#t-1:checked~.testimonials label[for="t-5"] {
+transform: translate3d(-300px, 0, -90px) ;
+z-index: 3;
+}
+
+#t-3:checked~.testimonials label[for="t-1"],
+#t-4:checked~.testimonials label[for="t-2"],
+#t-5:checked~.testimonials label[for="t-3"],
+#t-2:checked~.testimonials label[for="t-5"],
+#t-1:checked~.testimonials label[for="t-4"] {
+transform: translate3d(-600px, 0, -180px) ;
+
+}
+
+#t-1:checked~.testimonials label[for="t-1"],
+#t-2:checked~.testimonials label[for="t-2"],
+#t-3:checked~.testimonials label[for="t-3"],
+#t-4:checked~.testimonials label[for="t-4"],
+#t-5:checked~.testimonials label[for="t-4"],
+#t-5:checked~.testimonials label[for="t-5"] {
+
+z-index: 4;
+}
+/* pantallamediana */
+@media (min-width: 768px) and (max-width: 1199px) {
+   .testimonials {
+        perspective: 100px;
+        min-height: 200px;
+    }
+
+    .testimonials .item {
+        width: 200px;
+        height: 200px;
+    }
+
+    .dots {
+        margin-bottom: 5vh;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+   .testimonials {
+        perspective: 60px;
+        min-height: 200px;
+    }
+
+    .testimonials .item {
+        width: 150px;
+        height: 150px;
+    }
+
+    .dots {
+        margin-bottom: 5vh;
+    }
+
+}
+</style>

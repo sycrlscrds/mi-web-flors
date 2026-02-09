@@ -1,0 +1,80 @@
+
+   /* MENSAJE AÑADIR PRODUCTO */
+body{
+   background-color:rgba(221, 230, 202, 1);
+   margin-top:10rem;
+}
+
+.message{
+   background-color: white;
+   position: sticky;
+   top:0; left:0;
+   z-index: 10000;
+   border-radius: .5rem;
+   padding:1.5rem 2rem;
+   margin:0 auto;
+   max-width: 45%;
+   display: flex;
+   justify-content: center;
+   gap:1.5rem;
+}
+
+.message span{
+   font-size: 2rem;
+   color: black;
+}
+
+.message i{
+   font-size: 2.5rem;
+   color:blue;
+   cursor: pointer;
+}
+
+.message i:hover{
+   color:blue;
+}
+
+
+/* CONTENEDOR GRANDE QUE TIENE PRODUCTOS DENTRO */
+
+.products .box-container{
+   display: grid;
+   grid-template-columns: repeat(auto-fit, 35rem);
+   gap:1.5rem;
+   justify-content: center;
+}
+
+/* CONTENEDORES PEQUEÑOS DENTRO DEL CONTENEDOR GRANDE */
+
+.products .box-container .box{
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+   text-align: center;
+   padding:2rem;
+   border-radius: 20px;
+   background-color:white;
+}
+
+/* IMAGEN CONTENEDORES PEQUEÑOS  */
+
+.products .box-container .box img{
+   height: 25rem;
+   border-radius: 20px;
+}
+
+/* NOMBRE CONTENEDORES PEQUEÑOS  */
+
+.products .box-container .box h3{
+   margin:1rem 0;
+   font-size: 2.5rem;
+   color:black;
+}
+
+/* PRECIO CONTENEDORES PEQUEÑOS  */
+
+.products .box-container .box .price{
+   font-size: 2.5rem;
+   color:black;
+}
